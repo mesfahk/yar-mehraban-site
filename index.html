@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>کتابخانه یارمهربان</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            text-align: center;
+            padding: 50px;
+            transition: background-color 0.5s;
+        }
+        h1 {
+            margin-bottom: 20px;
+            transition: color 0.5s;
+        }
+        .box {
+            display: block;
+            border: 2px solid;
+            border-radius: 10px;
+            padding: 20px 40px;
+            text-align: center; /* تغییر برای وسط‌چین کردن محتوا */
+            direction: rtl;
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 0 auto 30px auto;
+            max-width: 500px;
+            transition: background-color 0.5s, border-color 0.5s;
+        }
+        a {
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="status-text"></h1>
+
+    <div class="box" id="hours-box">
+        <strong>ساعت کاری کتابخانه تخصصی کودک یار مهربان:</strong><br><br>
+        شنبه، یکشنبه و دوشنبه: 13 الی 18:30<br>
+        سه‌شنبه و چهارشنبه: 8 الی 13:30<br>
+        پنج‌شنبه و جمعه: تعطیل
+    </div>
+
+    <div class="box" id="contact-box">
+        <strong>شماره تماس کتابخانه:</strong> 
+        <a href="tel:+985632821588">05632821588</a><br>
+        <strong>مسئول کتابخانه:</strong> 
+        <a href="tel:+98939939142">09399939142</a>
+    </div>
+
+    <div class="box" id="eitaa-box">
+        <a href="https://eitaa.com/yaremehrabanlib" target="_blank">
+            لینک کانال ایتای کتابخانه
+        </a>
+    </div>
+
+    <script>
+        function updateStatus() {
+            const now = new Date();
+            const day = now.getDay(); // یکشنبه = 0, دوشنبه = 1, ... شنبه = 6
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            let isOpen = false;
+            let closingText = "";
+
+            // شنبه (6)، یکشنبه (0)، دوشنبه (1) از ساعت 13 تا 18:30
+            if ((day === 6 || day === 0 || day === 1) && ((hour > 13 && hour < 18) || (hour === 13 && minute >= 0) || (hour === 18 && minute <= 30))) {
+                isOpen = true;
+                closingText = "کتابخانه تخصصی کودک یار مهربان تا ساعت 18:15 باز می‌باشد.";
+            }
+
+            // سه‌شنبه (2) و چهارشنبه (3) از ساعت 8 تا 13:30
+            if ((day === 2 || day === 3) && ((hour > 8 && hour < 13) || (hour === 8 && minute >= 0) || (hour === 13 && minute <= 30))) {
+                isOpen = true;
+                closingText = "کتابخانه تخصصی کودک یار مهربان تا ساعت 13:15 باز می‌باشد.";
+            }
+
+            const body = document.body;
+            const h1 = document.getElementById("status-text");
+            const boxes = [document.getElementById("hours-box"), document.getElementById("contact-box"), document.getElementById("eitaa-box")];
+
+            if (isOpen) {
+                body.style.backgroundColor = "#d0f0c0"; // سبز روشن
+                h1.style.color = "#006400"; // سبز تیره
+                h1.textContent = closingText;
+                boxes.forEach(box => {
+                    box.style.backgroundColor = "#ffffff";
+                    box.style.borderColor = "#006400";
+                });
+            } else {
+                body.style.backgroundColor = "#f5c0c0"; // قرمز روشن
+                h1.style.color = "#d32f2f"; // قرمز تیره
+                h1.textContent = "کتابخانه یار مهربان هم اکنون تعطیل می‌باشد.";
+                boxes.forEach(box => {
+                    box.style.backgroundColor = "#ffffff";
+                    box.style.borderColor = "#d32f2f";
+                });
+            }
+        }
+
+        updateStatus();
+        setInterval(updateStatus, 60000); // هر دقیقه وضعیت را بررسی می‌کند
+    </script>
+</body>
+</html>
